@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-bento-bg: #f0f4f8;
+  --color-bento-navy: #0f172a;
+  --color-bento-blue: #2563eb;
+  --color-bento-accent: #38bdf8;
+  --color-bento-white: #ffffff;
+  --color-bento-text: #1e293b;
+  --color-bento-muted: #64748b;
+  --color-bento-border: rgba(37, 99, 235, 0.1);
+
+  --animate-shimmer: shimmer 3s linear infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans bg-bento-bg text-bento-text antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .dashboard-grid {
+    @apply grid gap-4 p-4 lg:grid-cols-3 lg:grid-rows-[repeat(3,minmax(250px,auto))] max-w-[1400px] mx-auto;
+  }
+
+  .bento-tile {
+    @apply bg-white rounded-2xl p-6 border border-bento-border relative overflow-hidden transition-all duration-500 ease-out;
+  }
+
+  .bento-tile:hover {
+    @apply shadow-2xl shadow-blue-900/5 border-bento-blue/20 -translate-y-1;
+  }
+
+  .btn-bento-primary {
+    @apply bg-bento-blue text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 active:scale-95 cursor-pointer;
+  }
+
+  .btn-bento-dark {
+    @apply bg-bento-navy text-white px-6 py-2 rounded-lg font-semibold hover:bg-slate-800 hover:shadow-lg transition-all duration-300 active:scale-95 cursor-pointer;
+  }
+
+  .pill {
+    @apply bg-blue-50 text-bento-blue px-3 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-tighter border border-blue-100 transition-all duration-300 hover:bg-bento-blue hover:text-white cursor-default;
+  }
+
+  .bento-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer absolute inset-0 pointer-events-none;
+  }
+}
